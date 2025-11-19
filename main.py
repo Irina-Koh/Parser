@@ -25,18 +25,21 @@ if __name__ == "__main__":
             n = int(input("Количество результатов: "))
 
             vacancies = api_connector.get_vacancies(search_query)
-            sorted_vacancies = sorted([v for v in vacancies if v.salary is not None])[:n]
+            sorted_vacancies = (
+            sorted([v for v in vacancies if v.salary is not None]))[:n]
             print(sorted_vacancies)
 
         elif choice == "3":
             search_query = input("Введите название должности: ")
             n = int(input("Количество результатов: "))
-            keyword = input("Введите ключевое слово для фильтрации обязанностей: ").strip().lower()
+            keyword = input(
+            "Введите ключевое слово для фильтрации обязанностей: ").strip().lower()
             vacancies = api_connector.get_vacancies(search_query)
 
             results = sorted(vacancies)[:n]
 
-            filtered_results = [job for job in results if keyword in job.snippet.lower()]
+            filtered_results = \
+                [job for job in results if keyword in job.snippet.lower()]
             print(filtered_results)
 
         elif choice == "4":

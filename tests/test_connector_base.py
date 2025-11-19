@@ -20,7 +20,11 @@ class TestJsonStorage(unittest.TestCase):
     def test_add_vacancy(self):
         # Добавляем одну вакансию
         vacancy = Vacancy(
-            title="Разработчик", url=" ", id=1, salary="100000", snippet="Разработка программ", experience="1 год"
+            title="Разработчик",
+            url="https://example.com/vacancy",
+            id_vacancy=1, salary="100000",
+            snippet="Разработка программ",
+            experience="1 год"
         )
         self.storage.add_vacancy(vacancy)
 
@@ -33,10 +37,20 @@ class TestJsonStorage(unittest.TestCase):
     def test_get_vacancies_by_criteria(self):
         # Добавляем две вакансии
         vacancy1 = Vacancy(
-            title="Разработчик", url=" ", id=2, salary="1000", snippet="Разработка программ", experience="1 год"
+            title="Разработчик",
+            url="https://example.com/vacancy",
+            id_vacancy=2,
+            salary="1000",
+            snippet="Разработка программ",
+            experience="1 год"
         )
         vacancy2 = Vacancy(
-            title="Разработчик", url=" ", id=3, salary="10000", snippet="Разработка программ", experience="1 год"
+            title="Разработчик",
+            url="https://example.com/vacancy",
+            id_vacancy=3,
+            salary="10000",
+            snippet="Разработка программ",
+            experience="1 год"
         )
         self.storage.add_vacancy(vacancy1)
         self.storage.add_vacancy(vacancy2)
@@ -49,16 +63,26 @@ class TestJsonStorage(unittest.TestCase):
     def test_delete_vacancy(self):
         # Добавляем две вакансии
         vacancy1 = Vacancy(
-            title="Разработчик", url=" ", id=10, salary="500000", snippet="Разработка программ", experience="5 год"
+            title="Разработчик",
+            url="https://example.com/vacancy",
+            id_vacancy=10,
+            salary="500000",
+            snippet="Разработка программ",
+            experience="5 год"
         )
         vacancy2 = Vacancy(
-            title="Разработчик", url=" ", id=15, salary="100000", snippet="Разработка программ", experience="3 год"
+            title="Разработчик",
+            url="https://example.com/vacancy",
+            id_vacancy=15,
+            salary="100000",
+            snippet="Разработка программ",
+            experience="3 год"
         )
         self.storage.add_vacancy(vacancy1)
         self.storage.add_vacancy(vacancy2)
 
         # Удаляем первую вакансию
-        self.storage.delete_vacancy("10")
+        self.storage.delete_vacancy(10)
 
         # Проверяем, осталась ли вторая вакансия
         results = self.storage.get_vacancies_by_criteria({})

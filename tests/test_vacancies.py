@@ -8,7 +8,7 @@ class TestVacancyClass(unittest.TestCase):
         self.vacancy1 = Vacancy(
             title="Software Engineer",
             url="https://example.com/jobs/123",
-            id=123,
+            id_vacancy=123,
             salary=100000,
             snippet="Develop software applications",
             experience="Mid-level",
@@ -16,7 +16,7 @@ class TestVacancyClass(unittest.TestCase):
         self.vacancy2 = Vacancy(
             title="Senior Developer",
             url="https://example.com/jobs/456",
-            id=456,
+            id_vacancy=456,
             salary=120000,
             snippet="Manage projects",
             experience="Experienced",
@@ -45,5 +45,11 @@ class TestVacancyClass(unittest.TestCase):
 
     def test_repr_method(self):
         # Проверяем метод repr
-        expected_repr = '"Должность":Software Engineer, "id":123, "url":https://example.com/jobs/123, "Минимальная зарплата":100000, "Должностные обязанности":Develop software applications, "Опыт":Mid-level'
+        expected_repr = (
+            '"Должность":Software Engineer, '
+            '"id":123, "url":https://example.com/jobs/123,'
+            ' "Минимальная зарплата":100000, '
+            '"Должностные обязанности":Develop software applications, '
+            '"Опыт":Mid-level'
+        )
         self.assertEqual(repr(self.vacancy1), expected_repr)

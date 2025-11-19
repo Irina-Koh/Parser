@@ -19,7 +19,7 @@ class TestVacanciesFromJson(unittest.TestCase):
             Vacancy(
                 title="Software Engineer",
                 url="https://example.com/jobs/123",
-                id=123,
+                id_vacancy=123,
                 salary=100000,
                 snippet="Develop software applications",
                 experience="1 год",

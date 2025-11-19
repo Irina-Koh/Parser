@@ -3,8 +3,9 @@ from src.vacancies import Vacancy
 
 
 def vacancies_from_json(data: List[Dict[str, Any]]) -> List[Vacancy]:
+    """Функция создает список объектов Vacancy из JSON-данных, полученных из API HeadHunter."""
     vacancies = []
-    for item in data:
+    for item in data:  #   Извлечение необходимых данных из каждой записи
         title = item["name"]
         id = item["id"]
         url_ = item.get("alternate_url")
@@ -28,7 +29,7 @@ def vacancies_from_json(data: List[Dict[str, Any]]) -> List[Vacancy]:
         else:
             experience = experience_ or ""
 
-        vacancy = Vacancy(title, url, id, salary, snippet, experience)
+        vacancy = Vacancy(title, url, id, salary, snippet, experience)  # Создаем объект Vacancy и добавляем в список
         vacancies.append(vacancy)
 
     return vacancies
